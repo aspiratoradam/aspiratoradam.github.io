@@ -1,291 +1,278 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRITICAL SYSTEM WARNING</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
-
-        body, html {
-            background-color: #000;
-            color: #00ff00;
-            font-family: 'Courier New', Courier, monospace;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .screen {
-            display: none;
-            width: 100%;
-            height: 100%;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .active {
-            display: flex;
-        }
-
-        #screen1 {
-            border: 2px solid #ff0000;
-            background: radial-gradient(circle, #1a0000 0%, #000000 100%);
-            color: #ff3333;
-        }
-
-        .warning-title {
-            font-size: 3rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            animation: blink 1s infinite;
-        }
-
-        .warning-text {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-            max-width: 600px;
-            line-height: 1.6;
-        }
-
-        .btn {
-            background-color: transparent;
-            color: inherit;
-            border: 2px solid currentColor;
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .btn:hover {
-            background-color: #ff3333;
-            color: #000;
-            box-shadow: 0 0 20px #ff3333;
-        }
-
-        #screen3 .btn:hover {
-            background-color: #00ff00;
-            color: #000;
-            box-shadow: 0 0 20px #00ff00;
-        }
-
-        #screen2 {
-            align-items: flex-start;
-            text-align: left;
-            background-color: #050505;
-            overflow: hidden;
-        }
-
-        #terminal {
-            width: 100%;
-            height: 100%;
-            white-space: pre-wrap;
-            font-size: 1.1rem;
-            line-height: 1.5;
-            color: #00ff00;
-            overflow-y: auto;
-        }
-
-        #screen3 {
-            color: #00ff00;
-            background: radial-gradient(circle, #001a00 0%, #000000 100%);
-        }
-
-        #screen4 {
-            position: relative;
-        }
-
-        #countdown {
-            font-size: 8rem;
-            font-weight: bold;
-            color: #00ff00;
-            text-shadow: 0 0 30px #00ff00;
-            z-index: 10;
-        }
-
-        .background-matrix {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.15;
-            pointer-events: none;
-            font-size: 0.8rem;
-            text-align: left;
-            overflow: hidden;
-            line-height: 1;
-        }
-
-        #screen5 {
-            background-color: #000;
-            color: #ffff00;
-            font-size: 2.5rem;
-            font-weight: bold;
-        }
-
-        #screen6 {
-            background-color: #000;
-        }
-
-        .mal-text {
-            font-size: 12rem;
-            font-weight: 900;
-            color: #ff0000;
-            letter-spacing: 10px;
-            transform: scale(0);
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, glitch 0.2s infinite alternate;
-            text-shadow: 0 0 50px #ff0000;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        @keyframes popIn {
-            to { transform: scale(1); }
-        }
-
-        @keyframes glitch {
-            0% { transform: translate(0) skew(0deg); }
-            20% { transform: translate(-5px, 2px) skew(-3deg); }
-            40% { transform: translate(5px, -2px) skew(3deg); }
-            60% { transform: translate(-2px, -2px) skew(1deg); }
-            80% { transform: translate(2px, 2px) skew(-1deg); }
-            100% { transform: translate(0) skew(0deg); }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sızma Görevi</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--amb:#ffb000;--bg:#140e03;--err:#ff5d5d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#070a18;color:var(--amb);font:24px/1.3 VT323,monospace}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%}
+button,input{font:inherit;color:var(--amb);background:var(--bg);border:2px solid var(--amb);border-radius:4px;padding:10px 18px}
+button{cursor:pointer;touch-action:manipulation}
+button:active{background:var(--amb);color:var(--bg)}
+:focus-visible{outline:3px solid #4de1ff;outline-offset:2px}
+#go{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);font-size:30px;white-space:nowrap}
+#panel{position:fixed;left:0;right:0;top:12px;margin:auto;width:min(94vw,440px);max-height:calc(100% - 24px);overflow:auto;padding:16px;background:var(--bg);border:2px solid var(--amb);border-radius:10px;box-shadow:0 0 40px #ffb00055;text-align:center;-webkit-user-select:none;user-select:none}
+header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffb00066;padding-bottom:8px}
+.dim{opacity:.75;font-size:20px}
+h1{font-size:44px;font-weight:400;margin:16px 0}
+.err{animation:sh .3s}
+@keyframes sh{25%{translate:-10px;border-color:var(--err)}75%{translate:10px;border-color:var(--err)}}
+.g{display:block;margin:auto;width:min(100%,320px,46vh);height:auto;touch-action:none}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#grid button{height:min(12vh,76px);font-size:34px;padding:0}
+input{width:100%;font-size:26px;text-align:center;-webkit-user-select:text;user-select:text}
+input.bad{border-color:var(--err)}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:22px;padding:2px 6px}
+.row.me{background:var(--amb);color:var(--bg)}
+</style>
 </head>
 <body>
+<canvas id="c"></canvas>
+<button id="go">Bilgisayara gir</button>
+<main id="panel" hidden>
+  <header><span id="step"></span><span id="time"></span></header>
+  <div id="body"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const mix=a=>a.sort(()=>Math.random()-.5);
+// Supabase bilgilerini tırnakların içine yapıştır
+const SB_URL='https://ljqcbavctttotzafrznc.supabase.co';
+const SB_KEY='sb_publishable_v6ij3hpSfXnvJsJeecPXAg_nkywS7Yh';
+let t0=0,pen=0,tick,key=null,dive=null,nick='';
+const online=SB_URL.startsWith('https');
+const api=(q,o={})=>fetch(SB_URL.replace(/\/(rest\/v1)?\/?$/,'')+'/rest/v1/scores'+q,{...o,headers:{apikey:SB_KEY,'Content-Type':'application/json'}});
 
-    <div id="screen1" class="screen active">
-        <div class="warning-title">!! GÜVENLİK SIZINTISI ALARMI !!</div>
-        <div class="warning-text">
-            Sisteminizdeki tüm tarayıcı verileri kayıtlı şifreler ve çerezler başarıyla çalınmıştır! eğer silmek istiyorsanız devam edin
-        </div>
-        <button class="btn" onclick="startTerminal()">DEVAM ET</button>
-    </div>
+const total=()=>(t0?(performance.now()-t0)/1000:0)+pen;
+const clock=()=>$('#time').textContent=total().toFixed(1)+' sn';
+function start(){if(!t0){t0=performance.now();tick=setInterval(clock,100)}}
+function fail(){pen+=3;const p=$('#panel');p.classList.remove('err');void p.offsetWidth;p.classList.add('err')}
+function view(title,html){$('#step').textContent=title;$('#body').innerHTML=html}
+function begin(){clearInterval(tick);t0=pen=0;key=null;clock();$('#panel').hidden=false;g1()}
 
-    <div id="screen2" class="screen">
-        <div id="terminal"></div>
-    </div>
+function g1(){
+  view('1/3 Virüs temizliği','<p class="dim">🦠 virüse bas, 📁 dosyaya dokunma.</p><div id="grid"></div><p id="n">0/10</p>');
+  const cells=[...Array(12)].map(()=>{const b=document.createElement('button');$('#grid').append(b);return b});
+  let n=0;
+  const deal=()=>{cells.forEach(c=>{c.textContent='';c.dataset.v=''});const p=mix([...cells]);p[0].textContent='🦠';p[0].dataset.v=1;p[1].textContent=p[2].textContent='📁'};
+  cells.forEach(c=>c.onpointerdown=()=>{
+    if(!c.textContent)return;
+    start();
+    if(!c.dataset.v)return fail();
+    $('#n').textContent=++n+'/10';n<10?deal():g2();
+  });
+  deal();
+}
 
-    <div id="screen3" class="screen">
-        <div class="warning-title" style="color: #00ff00;">AKTARIM TAMAMLANDI</div>
-        <div class="warning-text">
-            verilerin kalıcı olarak silinmesini istiyor musunuz?
-        </div>
-        <button class="btn" onclick="startCountdown()">VERİLERİ GÜVENLİCE SİL</button>
-    </div>
+function g2(){
+  view('2/3 Kilidi kır','<p class="dim">Beyaz çubuk yeşildeyken dokun (PC: boşluk).</p><canvas id="k" class="g" width="300" height="300"></canvas>');
+  const cv=$('#k'),x=cv.getContext('2d'),T=Math.PI*2,W=.65;
+  let n=0,a=0,z=2,dir=1,last=performance.now();
+  const hit=()=>{
+    if(((a-z+.06)%T+T)%T>W+.12)return fail();
+    if(++n===4){key=null;return g3()}
+    dir=-dir;z=(a+dir*(1.8+Math.random()*2)+T)%T;
+  };
+  cv.onpointerdown=hit;
+  key=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)hit()}};
+  const arc=(s,e,c)=>{x.strokeStyle=c;x.lineWidth=26;x.beginPath();x.arc(150,150,110,s,e);x.stroke()};
+  const loop=t=>{
+    if(!cv.isConnected)return;
+    a=(a+dir*Math.min(.05,Math.max(0,(t-last)/1000))*(2.8+n*.6)+T)%T;last=t;
+    x.clearRect(0,0,300,300);arc(0,T,'#3a2a08');arc(z,z+W,'#7dff8a');
+    x.strokeStyle='#fff';x.lineWidth=8;x.beginPath();x.moveTo(150+85*Math.cos(a),150+85*Math.sin(a));x.lineTo(150+138*Math.cos(a),150+138*Math.sin(a));x.stroke();
+    x.fillStyle='#ffb000';x.font='52px VT323,monospace';x.textAlign='center';x.fillText(n+'/4',150,167);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
 
-    <div id="screen4" class="screen">
-        <div class="background-matrix" id="matrixBg"></div>
-        <div class="warning-text" style="color: #00ff00; z-index: 10;">VERİTABANI VERİLERİ SİLİNİYOR...</div>
-        <div id="countdown">7</div>
-    </div>
+function g3(){
+  view('3/3 Veriyi kaçır','<p class="dim">💾 topla, 🧱 duvardan kaç. Sürükle, fare ya da ok tuşları.</p><canvas id="d" class="g" width="300" height="360"></canvas>');
+  const cv=$('#d'),x=cv.getContext('2d');
+  let px=150,n=0,items=[],wait=0,last=performance.now();
+  cv.onpointermove=cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*300};
+  key=e=>{if(e.key==='ArrowLeft')px-=35;if(e.key==='ArrowRight')px+=35};
+  const loop=t=>{
+    if(!cv.isConnected)return;
+    const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+    px=Math.max(20,Math.min(280,px));
+    if((wait-=dt)<0){wait=.38;items.push({x:30+Math.random()*240,y:-20,bad:Math.random()<.4})}
+    x.clearRect(0,0,300,360);x.font='30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffb000';
+    items=items.filter(o=>{
+      o.y+=dt*230;
+      if(Math.abs(o.y-325)<22&&Math.abs(o.x-px)<30){o.bad?fail():n++;return false}
+      x.fillText(o.bad?'🧱':'💾',o.x,o.y);return o.y<380;
+    });
+    x.fillText('💻',px,328);x.fillText(Math.min(n,8)+'/8',150,22);
+    if(n>=8){key=null;return finish()}
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+addEventListener('keydown',e=>key&&key(e));
 
-    <div id="screen5" class="screen">
-        <div>BÖYLE BİR ŞEY YOK APTAL :DDDD XD</div>
-    </div>
+const local=()=>{try{return JSON.parse(localStorage.getItem('skor'))||[]}catch{return[]}};
+async function loadTop(){
+  if(!online)return local().sort((a,b)=>a.sn-b.sn);
+  const r=await api('?select=nick,sn&order=sn.asc&limit=500');
+  if(!r.ok)throw r.status;
+  return r.json();
+}
+async function save(sn){
+  if(!online)return localStorage.setItem('skor',JSON.stringify([...local(),{nick,sn}]));
+  const r=await api('',{method:'POST',body:JSON.stringify({nick,sn})});
+  if(!r.ok)throw r.status;
+}
+async function board(){
+  const el=$('#board'),low=t=>t.toLocaleLowerCase('tr'),me=low(nick);
+  el.textContent='Skorlar yükleniyor...';
+  try{
+    const seen=new Set(),top=(await loadTop()).filter(r=>{const k=low(r.nick),yeni=!seen.has(k);seen.add(k);return yeni}).slice(0,10);
+    el.textContent=top.length?'':'Henüz skor yok, ilk sen ol.';
+    top.forEach((r,i)=>{
+      const d=document.createElement('div');d.className=low(r.nick)===me?'row me':'row';
+      for(const t of[`${i+1}. ${r.nick}`,`${Number(r.sn).toFixed(2)} sn`]){const c=document.createElement('span');c.textContent=t;d.append(c)}
+      el.append(d);
+    });
+    if(!online)el.append('(Veritabanı bağlı değil, skorlar sadece bu cihazda.)');
+  }catch{el.textContent='Skor tablosuna ulaşılamadı.'}
+}
+function login(){
+  clearInterval(tick);t0=pen=0;key=null;clock();$('#panel').hidden=false;
+  view('Kimlik doğrulama','<p><input id="nick" maxlength="12" placeholder="nickname yaz" aria-label="Nickname" autocomplete="off"></p><button id="ok">Sızmaya başla</button><p>En hızlı hackerlar</p><div id="board"></div>');
+  const i=$('#nick');i.value=nick;
+  const go=()=>{const v=i.value.trim();if([...v].length<2){i.classList.add('bad');return i.focus()}nick=v;begin()};
+  $('#ok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
+  board();
+}
+async function finish(){
+  clearInterval(tick);const sn=Math.round(total()*100)/100;
+  $('#time').textContent=sn.toFixed(1)+' sn';
+  const rank=sn<25?'Efsane Hacker':sn<35?'Usta Hacker':sn<50?'Çırak':'Annenin Wi-Fi’ını bile kıramazsın';
+  view('Erişim sağlandı',`<h1>${rank}</h1><p>${sn.toFixed(2)} sn, ${pen/3} hata</p><div id="board">Skorun kaydediliyor...</div><p><button id="re">Tekrar sız</button> <button id="ch">Nick değiştir</button></p>`);
+  $('#re').onclick=begin;$('#ch').onclick=login;
+  const el=$('#board');let failed=false;
+  try{await save(sn)}catch{failed=true}
+  if(!el.isConnected)return;
+  await board();
+  if(failed)el.prepend('Skorun kaydedilemedi! ');
+}
 
-    <div id="screen6" class="screen">
-        <div class="mal-text">MAL</div>
-    </div>
+if(window.THREE)try{
+  const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true}),S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(46,1,.1,60),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  S.background=new THREE.Color(0x060817);S.fog=new THREE.Fog(0x060817,11,24);
+  const rgb=[],fans=[],screens=[];
+  const add=(geo,m,x,y,z,p=S)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);p.add(o);return o};
+  const std=(color,roughness=.5,metalness=.3)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const glow=o=>{const m=new THREE.MeshBasicMaterial();rgb.push([m,o]);return m};
+  const box=(w,h,d,m,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p);
+  const cyl=(a,b,h,m,x,y,z,p,n=24)=>add(new THREE.CylinderGeometry(a,b,h,n),m,x,y,z,p);
+  const tor=(r,t,m,x,y,z,p,arc)=>add(new THREE.TorusGeometry(r,t,10,36,arc),m,x,y,z,p);
+  const dark=std(0x14151c),metal=std(0x59607a,.3,.7),wood=std(0x3b2619,.6,.1),red=std(0xd8455f);
 
-    <script>
-        function switchScreen(hideId, showId) {
-            document.getElementById(hideId).classList.remove('active');
-            document.getElementById(showId).classList.add('active');
-        }
+  box(30,.2,20,std(0x111530,.9,0),0,-2.2,0);box(30,14,.2,std(0x1a1f45,1,0),0,3,-1.5);
+  box(5.8,.16,2,wood,0,-.08,0);[-2.7,2.7].forEach(x=>box(.14,2,1.7,dark,x,-1.15,0));
+  box(5.8,.04,.04,glow(0),0,-.1,1.01);
+  box(3.05,.01,.95,glow(.5),0,.006,.55);box(3,.02,.9,dark,0,.012,.55);
 
-        const hackLines = [
-            "Connecting to local_host:8080...",
-            "Bypassing Windows Defender Firewall... [OK]",
-            "Injecting payload into chrome.exe (PID: 4820)",
-            "Dumping Login Data database...",
-            "Extracting passwords for: Google, Discord, Steam, Instagram...",
-            "Decrypting master key using AES-256-GCM...",
-            "Sending data to anonymous_hacker_server_v4.net",
-            "Uploading: cookies.txt (14.2 KB) -> 100%",
-            "Uploading: login_credentials.db (1.8 MB) -> 100%",
-            "Cleaning logs... [OK]",
-            "Establishing persistent backdoor... Done.",
-            "Execution finished successfully."
-        ];
+  const monitor=(w,h,x,y,z,ry,pw,ph)=>{
+    const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;S.add(g);
+    box(w+.08,h+.08,.07,dark,0,0,0,g);
+    const c=document.createElement('canvas');c.width=pw;c.height=ph;
+    const tex=new THREE.CanvasTexture(c);
+    add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}),0,0,.04,g);
+    box(.12,y,.06,metal,0,-y/2,-.07,g);cyl(.25,.3,.04,metal,0,.03-y,-.05,g);
+    screens.push({c:c.getContext('2d'),tex,pw,ph,lines:[]});
+  };
+  monitor(2,1.15,-.35,1,-.45,.04,512,300);
+  monitor(.78,1.36,1.18,.98,-.25,-.35,256,440);
 
-        function startTerminal() {
-            switchScreen('screen1', 'screen2');
-            const term = document.getElementById('terminal');
-            let lineIndex = 0;
+  const pc=new THREE.Group();pc.position.set(2.2,.8,-.15);pc.rotation.y=-.3;S.add(pc);
+  box(.8,1.6,.7,dark,0,0,0,pc);
+  [-.37,.37].forEach(x=>box(.025,1.56,.025,glow(.25),x,0,.36,pc));
+  const blade=std(0x9aa2c4,.4,.5);
+  [.48,0,-.48].forEach((y,i)=>{
+    const f=new THREE.Group();f.position.set(0,y,.38);pc.add(f);
+    tor(.2,.025,glow(i*.15),0,0,0,f);
+    const r=new THREE.Group();f.add(r);
+    for(let k=0;k<7;k++){const h=new THREE.Group();h.rotation.z=k*.898;r.add(h);box(.075,.14,.006,blade,0,.1,0,h).rotation.y=.5}
+    cyl(.05,.05,.04,metal,0,0,0,r).rotation.x=Math.PI/2;
+    fans.push(r);
+  });
 
-            function typeLine() {
-                if (lineIndex < hackLines.length) {
-                    term.innerHTML += hackLines[lineIndex] + "\n";
-                    term.scrollTop = term.scrollHeight;
-                    lineIndex++;
-                    setTimeout(typeLine, 350); 
-                } else {
-                    setTimeout(() => {
-                        switchScreen('screen2', 'screen3');
-                    }, 1000);
-                }
-            }
-            typeLine();
-        }
+  box(1.66,.05,.6,dark,-.35,.04,.6);
+  for(let k=0;k<13;k++){const x=-1.07+k*.12;box(.12,.008,.54,glow(k/13),x,.07,.6);for(let r=0;r<4;r++)box(.095,.045,.11,dark,x,.09,.4+r*.133)}
+  add(new THREE.SphereGeometry(.12,24,16),dark,.85,.07,.6).scale.set(1,.55,1.5);box(.02,.02,.14,glow(.7),.85,.14,.55);
 
-        let countdownInterval;
-        let matrixInterval;
+  box(.38,.75,.38,dark,-1.75,.38,-.35);
+  [[.55,.11],[.22,.07]].forEach(([y,r])=>{cyl(r,r,.02,metal,-1.75,y,-.15).rotation.x=Math.PI/2;tor(r,.012,glow(.4),-1.75,y,-.14)});
+  cyl(.2,.22,.04,metal,-2.35,.02,.15);cyl(.025,.025,.82,metal,-2.35,.43,.15);
+  tor(.24,.035,dark,-2.35,.66,.15,S,Math.PI);
+  [-.24,.24].forEach(d=>{cyl(.13,.13,.1,dark,-2.35+d,.62,.15).rotation.z=Math.PI/2;tor(.09,.012,glow(.6),-2.35+d*1.25,.62,.15).rotation.y=Math.PI/2});
+  cyl(.12,.1,.26,red,-1.4,.14,.55);tor(.07,.02,red,-1.52,.15,.55);
+  cyl(.16,.12,.24,std(0xb5653b,.9,0),-2.45,.12,-.6);
+  const leaf=std(0x2f9e5b,.8,0);
+  for(let k=0;k<7;k++)add(new THREE.ConeGeometry(.07,.55,8),leaf,-2.45+Math.cos(k)*.09,.46,-.6+Math.sin(k)*.09).rotation.set(Math.sin(k)*.5,0,-Math.cos(k)*.5);
 
-        function startCountdown() {
-            switchScreen('screen3', 'screen4');
-            
-            const matrixBg = document.getElementById('matrixBg');
-            matrixInterval = setInterval(() => {
-                let randomGarbage = "";
-                for(let i=0; i<150; i++) {
-                    randomGarbage += Math.random().toString(36).substring(2, 7) + " ";
-                }
-                matrixBg.innerHTML += randomGarbage + "<br>";
-                matrixBg.scrollTop = matrixBg.scrollHeight;
-            }, 100);
+  const nc=document.createElement('canvas');nc.width=512;nc.height=128;
+  const q=nc.getContext('2d');q.font='bold 84px monospace';q.textAlign='center';q.shadowColor='#ff3df0';q.shadowBlur=24;q.fillStyle='#ffd6fb';q.fillText('< HACK />',256,92);q.fillText('< HACK />',256,92);
+  add(new THREE.PlaneGeometry(2.2,.55),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(nc),transparent:true}),-.3,2.2,-1.38);
+  [[-2.5,2.3],[-2.18,2.12],[-2.18,2.49],[-1.86,2.3]].forEach(([x,y],i)=>cyl(.17,.17,.05,glow(i*.12),x,y,-1.37,S,6).rotation.x=Math.PI/2);
+  box(1.6,.07,.35,wood,2,1.95,-1.25);
+  [0xd8455f,0x4de1ff,0xffb000,0x7dff8a,0xd27dff,0x8890b0].forEach((c,i)=>box(.1,.32+(i%3)*.07,.25,std(c),1.35+i*.12,2.15+(i%3)*.035,-1.25));
+  tor(.13,.03,glow(.8),2.5,2.15,-1.25);
+  [-3.4,3.4].forEach(x=>box(.06,4,.06,glow(x>0?.3:.9),x,.8,-1.35));
 
-            let count = 7;
-            const countEl = document.getElementById('countdown');
-            
-            countdownInterval = setInterval(() => {
-                count--;
-                countEl.innerText = count;
-                
-                if (count === 0) {
-                    clearInterval(countdownInterval);
-                    clearInterval(matrixInterval);
-                    triggerTrollPhase();
-                }
-            }, 1000);
-        }
+  S.add(new THREE.AmbientLight(0x8a94d0,.55));
+  const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(2,4,5);S.add(sun);
+  const lamps=[[-2.5,1,.8],[2.5,1.2,.9]].map(([x,y,z])=>{const l=new THREE.PointLight(0xffffff,1,6);l.position.set(x,y,z);S.add(l);return l});
 
-        function triggerTrollPhase() {
-            switchScreen('screen4', 'screen5');
-            
-            setTimeout(() => {
-                switchScreen('screen5', 'screen6');
-            }, 3500);
-        }
-    </script>
+  const words=['> nmap 10.0.0.7','port 22 açık','> ssh root@kasa','paket yakalandı','0xA3F9 0x7C1E','[OK] duvar aşıldı','> ./inject.sh','ping 12ms','şifre çözülüyor','ERİŞİM RED'];
+  const write=()=>screens.forEach((s,i)=>{
+    const g=s.c;s.lines.push(words[Math.random()*words.length|0]+' '+(Math.random()*999|0));
+    if(s.lines.length>(i?17:8))s.lines.shift();
+    g.fillStyle='#04100f';g.fillRect(0,0,s.pw,s.ph);g.font='20px monospace';g.fillStyle=i?'#4de1ff':'#7dff8a';
+    s.lines.forEach((l,j)=>g.fillText(l,12,28+j*24));
+    if(!i){g.fillStyle='#ffb000';g.fillRect(0,232,512,68);g.fillStyle='#140e03';g.font='bold 32px monospace';g.fillText('▶ SIZMAK İÇİN DOKUN',70,277)}
+    s.tex.needsUpdate=true;
+  });
+
+  const A=V(0,0,0),B=V(0,0,0),LA=V(0,.85,0),LB=V(-.35,1,-.45),look=V(0,0,0);
+  const size=()=>{
+    R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);
+    cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?65:46;cam.updateProjectionMatrix();
+    const t=Math.tan(cam.fov*Math.PI/360)*cam.aspect,d=Math.max(4.6,2.5/t);
+    A.set(d*.12,.85+d*.2,d*.97);B.set(-.35,1,-.4+Math.max(1.5,1.1/t));
+  };
+  size();addEventListener('resize',size);
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let from=0,done=null,mx=0,wrote=0;
+  addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+  const loop=now=>{
+    const h=calm?0:now/8000,k=from?(calm?1:Math.min(1,Math.max(0,(now-from)/1400))):0,e=k*k*(3-2*k);
+    if(now-wrote>180){wrote=now;write()}
+    rgb.forEach(([m,o])=>m.color.setHSL((o+h)%1,1,.58));
+    lamps.forEach((l,i)=>l.color.setHSL((i*.5+h)%1,1,.55));
+    if(!calm)fans.forEach(f=>f.rotation.z-=.22);
+    cam.position.lerpVectors(A,B,e);cam.position.x+=mx*1.4*(1-e);
+    cam.lookAt(look.lerpVectors(LA,LB,e));
+    R.render(S,cam);
+    if(k===1&&done){const f=done;done=null;f()}
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  dive=f=>{done=f;from=performance.now()};
+}catch(e){console.warn(e)}
+
+$('#go').onclick=()=>{$('#go').hidden=true;dive?dive(login):login()};
+$('#c').onclick=()=>{if(!$('#go').hidden)$('#go').click()};
+</script>
 </body>
 </html>
